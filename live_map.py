@@ -1,4 +1,6 @@
 import re
+import matplotlib.pyplot as plt
+
 
 def find_position(line):
     match = re.search(r"est\[([-\d.]+),([-\d.]+)", line)
@@ -8,13 +10,8 @@ def find_position(line):
         return x, y
     return None
 
-count = 0
-
-for line in open("loggerfor4v1.txt"):
-    position = find_position(line)
-    if position:
-        x, y = position
-        print(x, y)
-        count = count + 1
-
-print("Positions found:", count)
+plt.plot([0, 1, 1, 0], [0, 0, 2, 2], "s", color="black", markersize=12)
+plt.xlim(-1, 2)
+plt.ylim(-1, 3)
+plt.gca().set_aspect("equal")
+plt.show()
