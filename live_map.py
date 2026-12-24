@@ -16,6 +16,15 @@ plt.xlim(-1, 2)
 plt.ylim(-1, 3)
 plt.gca().set_aspect("equal")
 
+zone_left = 0
+zone_right = 1
+zone_bottom = 0
+zone_top = 0.7
+
+plt.fill([zone_left, zone_right, zone_right, zone_left],
+         [zone_bottom, zone_bottom, zone_top, zone_top],
+         color="red", alpha=0.2)
+
 dot, = plt.plot([], [], "o", color="red", markersize=16)
 board = serial.Serial("COM3", 115200)
 
@@ -25,4 +34,10 @@ while True:
     if position:
         x, y = position
         dot.set_data([x], [y])
+        if zone_left < x < zone_right and zone_bottom < y < zone_top:
+            dot.set_color("red")
+            plt.title("DANGER")
+        else:
+            dot.set_color("green")
+            plt.title("Safe")
         plt.pause(0.01)
