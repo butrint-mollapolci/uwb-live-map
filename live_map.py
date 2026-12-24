@@ -24,7 +24,9 @@ zone_top = 0.7
 plt.fill([zone_left, zone_right, zone_right, zone_left],
          [zone_bottom, zone_bottom, zone_top, zone_top],
          color="red", alpha=0.2)
-
+trail_x = []
+trail_y = []
+trail, = plt.plot([], [], "-", color="blue", alpha=0.4)
 dot, = plt.plot([], [], "o", color="red", markersize=16)
 board = serial.Serial("COM3", 115200)
 
@@ -34,6 +36,9 @@ while True:
     if position:
         x, y = position
         dot.set_data([x], [y])
+        trail_x.append(x)
+        trail_y.append(y)
+        trail.set_data(trail_x[-50:], trail_y[-50:])
         if zone_left < x < zone_right and zone_bottom < y < zone_top:
             dot.set_color("red")
             plt.title("DANGER")
