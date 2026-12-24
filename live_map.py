@@ -1,6 +1,7 @@
 import re
 import matplotlib.pyplot as plt
 import serial
+from datetime import datetime
 
 
 def find_position(line):
@@ -30,8 +31,13 @@ trail, = plt.plot([], [], "-", color="blue", alpha=0.4)
 dot, = plt.plot([], [], "o", color="red", markersize=16)
 board = serial.Serial("COM3", 115200)
 
+filename = datetime.now().strftime("walk_%Y-%m-%d_%H-%M-%S.txt")
+log = open(filename, "w")
+print("Saving to", filename)
 while True:
     line = board.readline().decode(errors="ignore")
+    log.write(line.strip() + "\n")
+    log.flush()
     position = find_position(line)
     if position:
         x, y = position
