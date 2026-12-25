@@ -1,17 +1,37 @@
 import math
+import re
+
 
 def find_time(line):
     first = line.split()[0]
     return float(first)
 
-test = "1798228814.86 479C[1.00,2.00,0.00]=0.45 est[0.73,1.50,0.10,85]"
-print(find_time(test))
+def find_position(line):
+    match = re.search(r"est\[([-\d.]+),([-\d.]+)", line)
+    if match:
+        x = float(match.group(1))
+        y = float(match.group(2))
+        return x, y
+    return None
 
-time1, x1, y1 = 20.0, 0.50, 1.00
-time2, x2, y2 = 20.1, 0.56, 1.08
+times = []
+xs = []
+ys = []
+for line in open("walk_2026-12-25_14-00-14.txt"):
+    position = find_position(line)
+    if position:
+        x, y = position
+        times.append(find_time(line))
+        xs.append(x)
+        ys.append(y)
+
+time1, x1, y1 = times[0], xs[0], ys[0]
+time2, x2, y2 = times[1], xs[1], ys[1]
 
 moved = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
 took = time2 - time1
 speed = moved / took
 
+print("Moved in cm:", moved * 100)
+print("Took in seconds:", took)
 print("Speed in m/s:", speed)
