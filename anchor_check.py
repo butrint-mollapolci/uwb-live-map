@@ -1,4 +1,5 @@
 import re
+import math
 
 def find_distance(line, name):
     match = re.search(name + r"\[.*?\]=([\d.]+)", line)
@@ -6,9 +7,12 @@ def find_distance(line, name):
         return float(match.group(1))
     return None
 
-for name in ["830A", "129C", "479C", "448B"]:
+true_x = 0.50
+true_y = 1.00
+
+for name, ax, ay in [("830A", 0, 0), ("129C", 1, 0), ("479C", 1, 2), ("448B", 0, 2)]:
     distances = []
-    for line in open("walk_2026-12-25_13-11-46.txt"):
+    for line in open("walk_2026-12-25_12-48-13.txt"):
         distance = find_distance(line, name)
         if distance:
             distances.append(distance)
@@ -17,5 +21,7 @@ for name in ["830A", "129C", "479C", "448B"]:
     for distance in distances:
         total = total + distance
 
-    print("Readings:", len(distances))
-    print(name, "average distance:", total / len(distances))
+    average = total / len(distances)
+    should_be = math.sqrt((true_x - ax) ** 2 + (true_y - ay) ** 2)
+    off_by = average - should_be
+    print(name, "off by", off_by * 100, "cm")
