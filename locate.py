@@ -45,6 +45,7 @@ my_xs = []
 my_ys = []
 skipped = 0
 gaps = []
+edge = 0
 
 for line in open("walk_2026-12-25_14-50-30.txt"):
     distances = []
@@ -56,6 +57,8 @@ for line in open("walk_2026-12-25_14-50-30.txt"):
         x, y = locate(distances)
         my_xs.append(x)
         my_ys.append(y)
+        if x == 0 or x == 1 or y == 0 or y == 2:
+            edge = edge + 1
         board = find_position(line)
         if board:
             board_x, board_y = board
@@ -65,3 +68,4 @@ print("Located:", len(my_xs))
 print("Skipped:", skipped)
 print("x goes from", min(my_xs), "to", max(my_xs))
 print("Average gap in cm:", sum(gaps) / len(gaps) * 100)
+print("Stuck on the edge:", edge, "out of", len(my_xs))
