@@ -1,5 +1,5 @@
 import re
-
+import math
 
 def find_position(line):
     match = re.search(r"est\[([-\d.]+),([-\d.]+)", line)
@@ -29,3 +29,14 @@ for y in ys:
 print("Readings:", len(xs))
 print("Average x:", total_x / len(xs))
 print("Average y:", total_y / len(ys))
+
+true_x = 0.50
+true_y = 1.00
+average_x = 0.56
+average_y = 1.08
+
+off_x = average_x - true_x
+off_y = average_y - true_y
+
+error = math.sqrt(off_x ** 2 + off_y ** 2)
+print("error in cm:", error * 100)
