@@ -24,11 +24,11 @@ for line in open("walk_2026-12-25_14-00-14.txt"):
         times.append(find_time(line))
         xs.append(x)
         ys.append(y)
-
+gap = 5
 speeds = []
-for i in range(1, len(times)):
-    moved = math.sqrt((xs[i] - xs[i-1]) ** 2 + (ys[i] - ys[i-1]) ** 2)
-    took = times[i] - times[i - 1]
+for i in range(gap, len(times)):
+    moved = math.sqrt((xs[i] - xs[i-gap]) ** 2 + (ys[i] - ys[i-gap]) ** 2)
+    took = times[i] - times[i - gap]
     speeds.append(moved / took)
 
 print("Average speed:", sum(speeds) / len(speeds))
