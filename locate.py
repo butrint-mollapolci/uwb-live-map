@@ -2,7 +2,7 @@ import math
 import re
 
 anchors = [(0, 0), (1, 0), (1, 2), (0, 2)]
-
+height = 1
 
 def find_distance(line, name):
     for piece in line.split():
@@ -16,11 +16,11 @@ def find_position(line):
         y = float(match.group(2))
         return x, y
     return None
-def misfit(x, y, distances):
+def misfit(x, y, height, distances):
     total = 0
     for anchor, measured in zip(anchors, distances):
         ax, ay = anchor
-        should_be = math.sqrt((x - ax) ** 2 + (y - ay) ** 2)
+        should_be = math.sqrt((x - ax) ** 2 + (y - ay) ** 2 + height ** 2)
         total = total + (should_be - measured) ** 2
     return total
 
@@ -29,15 +29,17 @@ def locate(distances):
     best_x = 0
     best_y = 0
 
-    for i in range(0, 101):
-        for j in range(0, 201):
-            x = i / 100
-            y = j / 100
-            score = misfit(x, y, distances)
-            if score < best_score:
-                best_score = score
-                best_x = x
-                best_y = y
+    for i in range(0, 21):
+        for j in range(0, 41):
+            for k in range(0, 16):
+                x = i / 20
+                y = j / 20
+                height = k/10
+                score = misfit(x, y, height, distances)
+                if score < best_score:
+                    best_score = score
+                    best_x = x
+                    best_y = y
     return best_x, best_y
 
 
