@@ -1,18 +1,13 @@
 import math
 
 anchors = [(0, 0), (1, 0), (1, 2), (0, 2)]
-line = "448B[0.00,2.00,0.00]=0.33 479C[1.00,2.00,0.00]=1.04 830A[0.00,0.00,0.00]=1.55 129C[1.00,0.00,0.00]=1.74"
+
 
 def find_distance(line, name):
     for piece in line.split():
         if piece.startswith(name):
             return float(piece.split("=")[1])
     return None
-
-distances = []
-for name in ["830A", "129C", "479C", "448B"]:
-    distances.append(find_distance(line, name))
-print(distances)
 
 def misfit(x, y, distances):
     total = 0
@@ -38,5 +33,22 @@ def locate(distances):
                 best_y = y
     return best_x, best_y
 
-print("Real line:", locate(distances))
-print("Secret spot:", locate([0.583, 0.860, 1.655, 1.530]))
+
+my_xs = []
+my_ys = []
+skipped = 0
+
+for line in open("walk_2026-12-25_14-50-30.txt"):
+    distances = []
+    for name in ["830A", "129C", "479C", "448B"]:
+        distances.append(find_distance(line, name))
+    if None in distances:
+        skipped = skipped + 1
+    else:
+        x, y = locate(distances)
+        my_xs.append(x)
+        my_ys.append(y)
+
+print("Located:", len(my_xs))
+print("Skipped:", skipped)
+print("x goes from", min(my_xs), "to", max(my_xs))
