@@ -33,15 +33,15 @@ for line in open("walk_2026-12-25_14-50-30.txt"):
         times.append(find_time(line))
         xs.append(x)
         ys.append(y)
-
+steps = 2
 errors = []
 stay_errors = []
-for i in range(5, len(times) - 10):
+for i in range(5, len(times) - steps):
     took = times[i] - times[i-5]
-    guess_x, guess_y = predict(xs[i-5], ys[i-5], xs[i], ys[i], took, 1)
+    guess_x, guess_y = predict(xs[i-5], ys[i-5], xs[i], ys[i], took, steps/10)
 
-    real_x = xs[i+10]
-    real_y = ys[i+10]
+    real_x = xs[i+steps]
+    real_y = ys[i+steps]
 
     off_x = guess_x - real_x
     off_y = guess_y - real_y
