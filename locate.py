@@ -22,18 +22,21 @@ def misfit(x, y, distances):
         total = total + (should_be - measured) ** 2
     return total
 
-best_score = 999
-best_x = 0
-best_y = 0
+def locate(distances):
+    best_score = 999
+    best_x = 0
+    best_y = 0
 
-for i in range(0, 101):
-    for j in range(0, 201):
-        x = i / 100
-        y = j / 100
-        score = misfit(x, y, distances)
-        if score < best_score:
-            best_score = score
-            best_x = x
-            best_y = y
+    for i in range(0, 101):
+        for j in range(0, 201):
+            x = i / 100
+            y = j / 100
+            score = misfit(x, y, distances)
+            if score < best_score:
+                best_score = score
+                best_x = x
+                best_y = y
+    return best_x, best_y
 
-print("Tag is at", best_x, best_y, "score", best_score)
+print("Real line:", locate(distances))
+print("Secret spot:", locate([0.583, 0.860, 1.655, 1.530]))
