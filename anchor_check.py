@@ -1,6 +1,7 @@
 import re
 import math
 
+
 def find_distance(line, name):
     match = re.search(name + r"\[.*?\]=([\d.]+)", line)
     if match:

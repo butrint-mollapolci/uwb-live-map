@@ -2,7 +2,7 @@ import re
 import matplotlib.pyplot as plt
 import serial
 from datetime import datetime
-
+import time
 
 def find_position(line):
     match = re.search(r"est\[([-\d.]+),([-\d.]+)", line)
@@ -36,7 +36,7 @@ log = open(filename, "w")
 print("Saving to", filename)
 while True:
     line = board.readline().decode(errors="ignore")
-    log.write(line.strip() + "\n")
+    log.write(str(time.time()) + " " + line.strip() + "\n")
     log.flush()
     position = find_position(line)
     if position:
