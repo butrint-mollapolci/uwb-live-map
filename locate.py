@@ -1,4 +1,5 @@
 import math
+import re
 
 anchors = [(0, 0), (1, 0), (1, 2), (0, 2)]
 
@@ -8,7 +9,13 @@ def find_distance(line, name):
         if piece.startswith(name):
             return float(piece.split("=")[1])
     return None
-
+def find_position(line):
+    match = re.search(r"est\[([-\d.]+),([-\d.]+)", line)
+    if match:
+        x = float(match.group(1))
+        y = float(match.group(2))
+        return x, y
+    return None
 def misfit(x, y, distances):
     total = 0
     for anchor, measured in zip(anchors, distances):
@@ -37,6 +44,7 @@ def locate(distances):
 my_xs = []
 my_ys = []
 skipped = 0
+gaps = []
 
 for line in open("walk_2026-12-25_14-50-30.txt"):
     distances = []
@@ -48,7 +56,12 @@ for line in open("walk_2026-12-25_14-50-30.txt"):
         x, y = locate(distances)
         my_xs.append(x)
         my_ys.append(y)
+        board = find_position(line)
+        if board:
+            board_x, board_y = board
+            gaps.append(math.sqrt((x - board_x) ** 2 + (y - board_y) ** 2))
 
 print("Located:", len(my_xs))
 print("Skipped:", skipped)
 print("x goes from", min(my_xs), "to", max(my_xs))
+print("Average gap in cm:", sum(gaps) / len(gaps) * 100)
