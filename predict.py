@@ -1,3 +1,7 @@
+import re
+import math
+
+
 def predict(x1, y1, x2, y2, took, ahead):
     speed_x = (x2 - x1) / took
     speed_y = (y2 - y1) / took
@@ -7,4 +11,40 @@ def predict(x1, y1, x2, y2, took, ahead):
 
     return new_x, new_y
 
-print(predict(0.40, 0.80, 0.50, 1.00, 0.5, 1))
+def find_time(line):
+    first = line.split()[0]
+    return float(first)
+
+def find_position(line):
+    match = re.search(r"est\[([-\d.]+),([-\d.]+)", line)
+    if match:
+        x = float(match.group(1))
+        y = float(match.group(2))
+        return x, y
+    return None
+
+times = []
+xs = []
+ys = []
+for line in open("walk_2026-12-25_14-50-30.txt"):
+    position = find_position(line)
+    if position:
+        x, y = position
+        times.append(find_time(line))
+        xs.append(x)
+        ys.append(y)
+
+i = 100
+took = times[i] - times[i-5]
+guess_x, guess_y = predict(xs[i-5], ys[i-5], xs[i], ys[i], took, 1)
+
+real_x = xs[i+10]
+real_y = ys[i+10]
+
+off_x = guess_x - real_x
+off_y = guess_y - real_y
+error = math.sqrt(off_x ** 2 + off_y ** 2)
+
+print("Guess:", guess_x, guess_y)
+print("Real:", real_x, real_y)
+print("Missed by cm:", error * 100)
