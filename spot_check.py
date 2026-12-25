@@ -11,15 +11,21 @@ def find_position(line):
 
 
 xs = []
+ys = []
 for line in open("loggerfor4v1.txt"):
     position = find_position(line)
     if position:
         x, y = position
         xs.append(x)
+        ys.append(y)
 
-total = 0
+total_x = 0
 for x in xs:
-    total = total + x
+    total_x = total_x + x
+total_y = 0
+for y in ys:
+    total_y = total_y + y
 
 print("Readings:", len(xs))
-print("Average x:", total / len(xs))
+print("Average x:", total_x / len(xs))
+print("Average y:", total_y / len(ys))
