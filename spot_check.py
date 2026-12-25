@@ -12,7 +12,7 @@ def find_position(line):
 
 xs = []
 ys = []
-for line in open("walk_2026-12-25_12-48-13.txt"):
+for line in open("walk_2026-12-25_13-01-59.txt"):
     position = find_position(line)
     if position:
         x, y = position
@@ -30,8 +30,8 @@ print("Readings:", len(xs))
 print("Average x:", total_x / len(xs))
 print("Average y:", total_y / len(ys))
 
-true_x = 0.50
-true_y = 1.00
+true_x = 0.75
+true_y = 1.50
 average_x = total_x / len(xs)
 average_y = total_y / len(ys)
 
