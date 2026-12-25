@@ -34,17 +34,18 @@ for line in open("walk_2026-12-25_14-50-30.txt"):
         xs.append(x)
         ys.append(y)
 
-i = 100
-took = times[i] - times[i-5]
-guess_x, guess_y = predict(xs[i-5], ys[i-5], xs[i], ys[i], took, 1)
+errors = []
+for i in range(5, len(times) - 10):
+    took = times[i] - times[i-5]
+    guess_x, guess_y = predict(xs[i-5], ys[i-5], xs[i], ys[i], took, 1)
 
-real_x = xs[i+10]
-real_y = ys[i+10]
+    real_x = xs[i+10]
+    real_y = ys[i+10]
 
-off_x = guess_x - real_x
-off_y = guess_y - real_y
-error = math.sqrt(off_x ** 2 + off_y ** 2)
+    off_x = guess_x - real_x
+    off_y = guess_y - real_y
+    error = math.sqrt(off_x ** 2 + off_y ** 2)
+    errors.append(error)
 
-print("Guess:", guess_x, guess_y)
-print("Real:", real_x, real_y)
-print("Missed by cm:", error * 100)
+print("Guesses:", len(errors))
+print("Average miss in cm:", sum(errors) / len(errors) * 100)
