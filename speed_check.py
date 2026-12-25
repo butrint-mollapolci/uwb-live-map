@@ -25,13 +25,11 @@ for line in open("walk_2026-12-25_14-00-14.txt"):
         xs.append(x)
         ys.append(y)
 
-time1, x1, y1 = times[0], xs[0], ys[0]
-time2, x2, y2 = times[1], xs[1], ys[1]
+speeds = []
+for i in range(1, len(times)):
+    moved = math.sqrt((xs[i] - xs[i-1]) ** 2 + (ys[i] - ys[i-1]) ** 2)
+    took = times[i] - times[i - 1]
+    speeds.append(moved / took)
 
-moved = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
-took = time2 - time1
-speed = moved / took
-
-print("Moved in cm:", moved * 100)
-print("Took in seconds:", took)
-print("Speed in m/s:", speed)
+print("Average speed:", sum(speeds) / len(speeds))
+print("Fastest:", max(speeds))
