@@ -35,6 +35,7 @@ for line in open("walk_2026-12-25_14-50-30.txt"):
         ys.append(y)
 
 errors = []
+stay_errors = []
 for i in range(5, len(times) - 10):
     took = times[i] - times[i-5]
     guess_x, guess_y = predict(xs[i-5], ys[i-5], xs[i], ys[i], took, 1)
@@ -46,6 +47,10 @@ for i in range(5, len(times) - 10):
     off_y = guess_y - real_y
     error = math.sqrt(off_x ** 2 + off_y ** 2)
     errors.append(error)
+    stay_x =  xs[i] - real_x
+    stay_y = ys[i] - real_y
+    stay_errors.append(math.sqrt(stay_x ** 2 + stay_y ** 2))
 
 print("Guesses:", len(errors))
 print("Average miss in cm:", sum(errors) / len(errors) * 100)
+print("Stay put miss in cm:", sum(stay_errors) / len(stay_errors) * 100)
