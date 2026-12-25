@@ -12,7 +12,7 @@ def find_position(line):
 
 xs = []
 ys = []
-for line in open("loggerfor4v1.txt"):
+for line in open("walk_2026-12-25_12-48-13.txt"):
     position = find_position(line)
     if position:
         x, y = position
