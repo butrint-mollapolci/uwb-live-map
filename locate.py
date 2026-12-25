@@ -1,5 +1,6 @@
 import math
 import re
+from kalman import kalman
 
 anchors = [(0, 0), (1, 0), (1, 2), (0, 2)]
 height = 1
@@ -103,3 +104,7 @@ for trust in [1, 0.5, 0.3, 0.1]:
     jump = average_jump(smooth_xs, smooth_ys) * 100
     gap = average_gap(smooth_xs, smooth_ys, board_xs, board_ys) * 100
     print("trust", trust, "jump", jump, "gap", gap)
+kalman_xs = kalman(my_xs, 0.1, 0.01)
+kalman_ys = kalman(my_ys, 0.1, 0.01)
+print("Kalman jump:", average_jump(kalman_xs, kalman_ys) * 100)
+print("Kalman gap:", average_gap(kalman_xs, kalman_ys, board_xs, board_ys) * 100)
