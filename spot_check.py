@@ -40,3 +40,10 @@ off_y = average_y - true_y
 
 error = math.sqrt(off_x ** 2 + off_y ** 2)
 print("error in cm:", error * 100)
+
+total_off = 0
+for x,y in zip(xs, ys):
+    off_x = x - average_x
+    off_y = y - average_y
+    total_off = total_off + math.sqrt(off_x ** 2 + off_y ** 2)
+print("jitter in cm", total_off / len(xs) * 100)
