@@ -32,8 +32,8 @@ print("Average y:", total_y / len(ys))
 
 true_x = 0.50
 true_y = 1.00
-average_x = 0.56
-average_y = 1.08
+average_x = total_x / len(xs)
+average_y = total_y / len(ys)
 
 off_x = average_x - true_x
 off_y = average_y - true_y
