@@ -4,7 +4,9 @@ Tracks a person indoors in real time with ultra-wideband (UWB) radio boards, dra
 
 ![Live map showing the tag inside the danger zone](screenshot.png)
 
-*Black squares are the fixed anchors, the shaded area is the danger zone, and the blue line is the last 50 positions.*
+*Black squares are the fixed anchors, the shaded area is the danger zone, and the blue line is the last 50 positions. Screenshot cropped by Claude.*
+
+![Replay of a saved walk](replay.gif)
 
 ## Why
 
